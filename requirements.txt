@@ -5,12 +5,13 @@ uvicorn[standard]>=0.34.0,<1.0.0
 pydantic>=2.10.0,<3.0.0
 pydantic-settings>=2.7.0,<3.0.0
 
-# Database
-sqlalchemy>=2.0.0,<3.0.0
-alembic>=1.15.0,<2.0.0
+# Resume Parsing
+python-docx>=1.1.0,<2.0.0
+pdfplumber>=0.11.0,<1.0.0
+pymupdf>=1.24.0,<2.0.0
 
-# PostgreSQL driver (install when using PostgreSQL)
-psycopg2-binary>=2.9.0,<3.0.0
+# Report Generation
+reportlab>=4.0.0,<5.0.0
 
 # Frontend
 streamlit>=1.45.0,<2.0.0

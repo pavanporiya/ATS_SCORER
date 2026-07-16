@@ -1,3 +1,3 @@
 """
-Core module — configuration, logging, and exception handling.
+Core module — configuration, logging, exception handling, and security.
 """

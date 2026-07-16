@@ -2,8 +2,8 @@
 Custom exception hierarchy and FastAPI exception handlers.
 
 Usage:
-    from app.core.exceptions import NotFoundException
-    raise NotFoundException(detail="Resume not found")
+    from app.core.exceptions import ParsingException
+    raise ParsingException(detail="Could not extract text from PDF")
 
 Handlers are registered with the FastAPI app in main.py.
 """
@@ -34,7 +34,7 @@ class AppException(Exception):
         super().__init__(self.detail)
 
 
-# ── Concrete Exceptions ─────────────────────────────────────────────────────
+# ── HTTP Exceptions ─────────────────────────────────────────────────────────
 
 
 class NotFoundException(AppException):
@@ -51,20 +51,6 @@ class BadRequestException(AppException):
         super().__init__(status_code=400, detail=detail, error_code="BAD_REQUEST")
 
 
-class UnauthorizedException(AppException):
-    """Raised when authentication fails."""
-
-    def __init__(self, detail: str = "Unauthorized.") -> None:
-        super().__init__(status_code=401, detail=detail, error_code="UNAUTHORIZED")
-
-
-class ForbiddenException(AppException):
-    """Raised when the user lacks permission."""
-
-    def __init__(self, detail: str = "Forbidden.") -> None:
-        super().__init__(status_code=403, detail=detail, error_code="FORBIDDEN")
-
-
 class ConflictException(AppException):
     """Raised on resource conflicts (e.g. duplicates)."""
 
@@ -78,6 +64,63 @@ class InternalServerException(AppException):
     def __init__(self, detail: str = "Internal server error.") -> None:
         super().__init__(
             status_code=500, detail=detail, error_code="INTERNAL_ERROR"
+        )
+
+
+# ── Domain Exceptions ───────────────────────────────────────────────────────
+
+
+class ParsingException(AppException):
+    """Raised when resume parsing fails."""
+
+    def __init__(self, detail: str = "Failed to parse the uploaded file.") -> None:
+        super().__init__(
+            status_code=422, detail=detail, error_code="PARSING_ERROR"
+        )
+
+
+class UnsupportedFileTypeException(AppException):
+    """Raised when an uploaded file type is not supported."""
+
+    def __init__(self, detail: str = "Unsupported file type.") -> None:
+        super().__init__(
+            status_code=415, detail=detail, error_code="UNSUPPORTED_FILE_TYPE"
+        )
+
+
+class FileTooLargeException(AppException):
+    """Raised when an uploaded file exceeds the size limit."""
+
+    def __init__(self, detail: str = "File size exceeds the allowed limit.") -> None:
+        super().__init__(
+            status_code=413, detail=detail, error_code="FILE_TOO_LARGE"
+        )
+
+
+class ATSEngineException(AppException):
+    """Raised when the ATS scoring engine encounters an error."""
+
+    def __init__(self, detail: str = "ATS engine error.") -> None:
+        super().__init__(
+            status_code=500, detail=detail, error_code="ATS_ENGINE_ERROR"
+        )
+
+
+class AIServiceException(AppException):
+    """Raised when the AI/LLM service encounters an error."""
+
+    def __init__(self, detail: str = "AI service error.") -> None:
+        super().__init__(
+            status_code=502, detail=detail, error_code="AI_SERVICE_ERROR"
+        )
+
+
+class ReportGenerationException(AppException):
+    """Raised when report generation fails."""
+
+    def __init__(self, detail: str = "Failed to generate report.") -> None:
+        super().__init__(
+            status_code=500, detail=detail, error_code="REPORT_GENERATION_ERROR"
         )
 
 

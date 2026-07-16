@@ -7,7 +7,7 @@ New endpoint modules should be registered here.
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import health, resume
+from app.api.v1.endpoints import analyze, health, report
 
 router = APIRouter()
 
@@ -18,7 +18,13 @@ router.include_router(
 )
 
 router.include_router(
-    resume.router,
-    prefix="/resumes",
-    tags=["Resumes"],
+    analyze.router,
+    prefix="/analyze",
+    tags=["Analysis"],
+)
+
+router.include_router(
+    report.router,
+    prefix="/report",
+    tags=["Reports"],
 )

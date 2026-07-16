@@ -1,6 +1,6 @@
 """
-Services layer — business logic.
+Services layer — business logic orchestration.
 
-This package will contain service classes that orchestrate
-business rules and coordinate between repositories.
+Services coordinate between parsers, ATS engine, AI, and reports.
+They contain no business logic themselves — only orchestration.
 """

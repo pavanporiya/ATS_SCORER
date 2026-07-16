@@ -12,7 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 # Project root directory (two levels up from this file)
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
+BASE_DIR: Path = Path(__file__).resolve().parent.parent.parent
 
 
 class Settings(BaseSettings):
@@ -34,9 +34,14 @@ class Settings(BaseSettings):
     # ── API ──────────────────────────────────────────────────────
     API_V1_PREFIX: str = "/api/v1"
 
-    # ── Database ─────────────────────────────────────────────────
-    # PostgreSQL default; falls back to SQLite when not provided.
-    DATABASE_URL: str = f"sqlite:///{BASE_DIR / 'ats_scorer.db'}"
+    # ── File Upload ──────────────────────────────────────────────
+    UPLOAD_MAX_SIZE_MB: int = 10
+    ALLOWED_EXTENSIONS: list[str] = [".pdf", ".docx"]
+
+    # ── LLM / AI ─────────────────────────────────────────────────
+    LLM_PROVIDER: str = "openai"
+    LLM_API_KEY: str = ""
+    LLM_MODEL: str = "gpt-4o-mini"
 
     # ── CORS ─────────────────────────────────────────────────────
     CORS_ORIGINS: list[str] = ["http://localhost:8501"]  # Streamlit default
@@ -44,6 +49,7 @@ class Settings(BaseSettings):
     # ── Logging ──────────────────────────────────────────────────
     LOG_LEVEL: str = "INFO"
     LOG_FORMAT: str = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+    LOG_FILE: str = "logs/ats_scorer.log"
 
     # ── Server ───────────────────────────────────────────────────
     HOST: str = "0.0.0.0"
